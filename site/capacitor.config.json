@@ -1,5 +1,8 @@
 {
   "appId": "com.rocks.lilia",
   "appName": "TBR",
-  "webDir": "dist"
+  "webDir": "dist",
+  "ios": {
+    "appendUserAgent": "TBR-app-dev/1.0 (liliaskydostie@gmail.com)"
+  }
 }
