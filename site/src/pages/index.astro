@@ -14,71 +14,16 @@ import "../styles/global.css";
 	<body>
 		<h1 class="text-center p-15 text-4xl font-bold">TBR</h1>
 
-		<form id="search">
-			<label>
-				Search:
-				<input type="text" name="query" required/>
-			</label>
-			<button>Submit</button>
-		</form>
-
-		<p id="query"></p>
-
-		<div id="resultDiv">
-
+		<div class="fixed bottom-0 bg-white w-screen text-center">
+			<button id="add-book" type="button" class="cursor-pointer p-20">Add Book</button>
 		</div>
+	
 	</body>
 </html>
 
 <script>
-
-	const form = document.getElementById("search") as HTMLFormElement;
-	const queryDisplay = document.getElementById("query")
-	const resultDiv = document.getElementById("resultDiv")
-	
-	
-	form.addEventListener('submit', async (e) => {
-		e.preventDefault();
-		const formData = new FormData(form);
-		const rawQuery = String(formData.get("query") || "").trim();
-		if (!rawQuery) return;
-
-
-		if (queryDisplay) {
-			queryDisplay.textContent = `Searching for "${rawQuery}"`
-		}
-
-		try {
-			const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(rawQuery)}`;
-			
-			const response = await fetch(url);
-
-			if (!response.ok) {
-				throw new Error(`uh oh status: ${response.status}`)
-			}
-
-			const result = await response.json();
-
-			if (resultDiv) {
-				const listItems = result.docs
-					.map(
-						(book: { title: string; author_name?: string[] }) => `
-						<li>
-							<strong>${book.title}</strong> by ${book.author_name?.[0] ?? "Unknown Author"}
-						</li>
-					`
-					)
-					.join("");
-				
-				resultDiv.innerHTML = `<ul>${listItems}</ul>`;
-				
-			}
-		} catch (error) {
-			console.error("Failed to fetch:", error);
-			if (resultDiv) {
-				resultDiv.textContent = "uh oh";
-			}
-		}
-
+	const addBook = document.getElementById('add-book');
+	addBook?.addEventListener('click', () => {
+		window.location.href = '/add';
 	});
 </script>

@@ -1,0 +1,84 @@
+---
+import "../styles/global.css";
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>TBR</title>
+	</head>
+	<body>
+		<h1 class="text-center p-15 text-4xl font-bold">Add a Book</h1>
+
+		<form id="search">
+			<label>
+				Search:
+				<input type="text" name="query" required/>
+			</label>
+			<button>Submit</button>
+		</form>
+
+		<p id="query"></p>
+
+		<div id="resultDiv">
+
+		</div>
+	</body>
+</html>
+
+<script>
+
+	const form = document.getElementById("search") as HTMLFormElement;
+	const queryDisplay = document.getElementById("query")
+	const resultDiv = document.getElementById("resultDiv")
+	
+	
+	form.addEventListener('submit', async (e) => {
+		e.preventDefault();
+		const formData = new FormData(form);
+		const rawQuery = String(formData.get("query") || "").trim();
+		if (!rawQuery) return;
+
+
+		if (queryDisplay) {
+			queryDisplay.textContent = `Searching for "${rawQuery}"`
+		}
+
+		try {
+			const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(rawQuery)}`;
+			
+			const response = await fetch(url);
+
+			if (!response.ok) {
+				throw new Error(`uh oh status: ${response.status}`)
+			}
+
+			const result = await response.json();
+
+			if (resultDiv) {
+				const listItems = result.docs
+					.map(
+						(book: { title: string; author_name?: string[] }) => `
+						<li>
+							<strong>${book.title}</strong> by ${book.author_name?.[0] ?? "Unknown Author"}
+						</li>
+					`
+					)
+					.join("");
+				
+				resultDiv.innerHTML = `<ul>${listItems}</ul>`;
+				
+			}
+		} catch (error) {
+			console.error("Failed to fetch:", error);
+			if (resultDiv) {
+				resultDiv.textContent = "uh oh";
+			}
+		}
+
+	});
+</script>
