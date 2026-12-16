@@ -12,7 +12,8 @@ import "../styles/global.css";
 		<title>TBR</title>
 	</head>
 	<body>
-		<h1 class="text-center p-15 text-4xl font-bold">Add a Book</h1>
+        <button id="back" type="button" class="bg-blue-200 cursor-pointer py-5 pl-5 pr-10 rounded-2xl">Back</button>
+		<h1 class="text-center pt-5 pb-10 text-4xl font-bold">Add a Book</h1>
 
 		<form id="search">
 			<label>
@@ -31,6 +32,12 @@ import "../styles/global.css";
 </html>
 
 <script>
+
+	const back = document.getElementById("back");
+	back?.addEventListener('click', () => {
+		window.location.href = '/'
+	})
+
 
 	const form = document.getElementById("search") as HTMLFormElement;
 	const queryDisplay = document.getElementById("query")
@@ -61,13 +68,18 @@ import "../styles/global.css";
 
 			if (resultDiv) {
 				const listItems = result.docs
-					.map(
-						(book: { title: string; author_name?: string[] }) => `
-						<li>
-							<strong>${book.title}</strong> by ${book.author_name?.[0] ?? "Unknown Author"}
-						</li>
-					`
-					)
+					.map((book: { title: string; author_name?: string[] }) => {
+                        const title = encodeURIComponent(book.title);
+                        const author = encodeURIComponent(book.author_name?.[0] ?? "Unknown Author");
+                        
+                        return `
+						    <li class="p-2.5">
+                                <a href="/book?title=${title}&author=${author}" class="hover:underline">
+							        <strong>${book.title}</strong> by ${book.author_name?.[0] ?? "Unknown Author"}
+                                </a>
+						    </li>
+					    `;
+					})
 					.join("");
 				
 				resultDiv.innerHTML = `<ul>${listItems}</ul>`;

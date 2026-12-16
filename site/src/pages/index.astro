@@ -15,7 +15,10 @@ import "../styles/global.css";
 		<h1 class="text-center p-15 text-4xl font-bold">TBR</h1>
 
 		<div class="fixed bottom-0 bg-white w-screen text-center">
-			<button id="add-book" type="button" class="cursor-pointer p-20">Add Book</button>
+			
+			<button id="sign-up" type="button" class="bg-green-200 cursor-pointer py-5 px-10 rounded-2xl">Sign Up</button>
+			<button id="login" type="button" class="bg-blue-200 cursor-pointer py-5 px-10 rounded-2xl">Login</button>
+			<button id="add-book" type="button" class="bg-red-200 cursor-pointer py-10 px-15 rounded-2xl">Add Book</button>
 		</div>
 	
 	</body>
@@ -26,4 +29,14 @@ import "../styles/global.css";
 	addBook?.addEventListener('click', () => {
 		window.location.href = '/add';
 	});
+
+	const signup = document.getElementById("sign-up");
+	signup?.addEventListener('click', () => {
+		window.location.href = '/sign-up'
+	});
+
+	const login = document.getElementById("login");
+	login?.addEventListener('click', () => {
+		window.location.href = '/login'
+	})
 </script>
