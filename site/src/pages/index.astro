@@ -16,8 +16,8 @@ import "../styles/global.css";
 
 		<div class="fixed bottom-0 bg-white w-screen text-center">
 			
-			<button id="sign-up" type="button" class="bg-green-200 cursor-pointer py-5 px-10 rounded-2xl">Sign Up</button>
-			<button id="login" type="button" class="bg-blue-200 cursor-pointer py-5 px-10 rounded-2xl">Login</button>
+			<button id="sign-up" type="button" class="bg-green-200 cursor-pointer py-5 px-10 rounded-2xl">Sign Up / Login</button>
+			<!-- <button id="login" type="button" class="bg-blue-200 cursor-pointer py-5 px-10 rounded-2xl">Login</button> -->
 			<button id="add-book" type="button" class="bg-red-200 cursor-pointer py-10 px-15 rounded-2xl">Add Book</button>
 		</div>
 	
@@ -25,18 +25,58 @@ import "../styles/global.css";
 </html>
 
 <script>
+	import { size } from 'astro:schema';
+import PocketBase from 'pocketbase';
+	const pb = new PocketBase('https://pocketbase.lilia.rocks');
+
 	const addBook = document.getElementById('add-book');
-	addBook?.addEventListener('click', () => {
-		window.location.href = '/add';
-	});
-
 	const signup = document.getElementById("sign-up");
-	signup?.addEventListener('click', () => {
-		window.location.href = '/sign-up'
-	});
+	checkAuth();
 
-	const login = document.getElementById("login");
-	login?.addEventListener('click', () => {
-		window.location.href = '/login'
-	})
+	// const addBook = document.getElementById('add-book');
+	// addBook?.addEventListener('click', () => {
+	// 	window.location.href = '/add';
+	// });
+
+
+
+
+	// const login = document.getElementById("login");
+	// login?.addEventListener('click', () => {
+	// 	window.location.href = '/login'
+	// })
+
+	function checkAuth() {
+		if (pb.authStore.isValid) {
+			if (addBook) {
+				addBook.hidden = false
+
+				addBook?.addEventListener('click', () => {
+					window.location.href = '/add';
+				});
+				// addBook.disabled = false
+			}
+			if (signup) {
+				signup.hidden = true
+				signup?.removeEventListener('click', () => {
+					window.location.href = '/sign-up'
+				});
+			}
+		} else {
+			if (addBook) {
+				addBook.hidden = true
+				addBook?.removeEventListener('click', () => {
+					window.location.href = '/add';
+				});
+
+				// addBook.disabled = true
+			}
+			if (signup) {
+				signup.hidden = false
+				signup?.addEventListener('click', () => {
+					window.location.href = '/sign-up'
+				});
+			}
+		}
+	}
 </script>
