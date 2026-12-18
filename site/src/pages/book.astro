@@ -14,7 +14,8 @@ import "../styles/global.css";
 	<body>
 		<h1 id="book-title" class="text-center p-15 text-4xl font-bold">Loading...</h1>
         <h1 id="book-author" class="text-center p-15 text-4xl font-bold"></h1>
-        <p id="info"></p>
+        <img/>
+        <!-- <p id="info"></p> -->
 	</body>
 </html>
 
@@ -34,10 +35,10 @@ import "../styles/global.css";
     if (h1title) h1title.textContent = title;
     if (h1author) h1author.textContent = `By ${author}`
 
-    const pinfo = document.getElementById("info");
+    // const pinfo = document.getElementById("info");
 
-    const info = await pb.collection('users').listAuthMethods();
+    // const info = await pb.collection('users').listAuthMethods();
 
-    if (pinfo) pinfo.textContent = JSON.stringify(info)
+    // if (pinfo) pinfo.textContent = JSON.stringify(info)
 
 </script>

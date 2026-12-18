@@ -52,21 +52,21 @@ import PocketBase from 'pocketbase';
 				addBook.hidden = false
 
 				addBook?.addEventListener('click', () => {
-					window.location.href = '/add';
+					window.location.href = '/add.html';
 				});
 				// addBook.disabled = false
 			}
 			if (signup) {
 				signup.hidden = true
 				signup?.removeEventListener('click', () => {
-					window.location.href = '/sign-up'
+					window.location.href = '/sign-up.html'
 				});
 			}
 		} else {
 			if (addBook) {
 				addBook.hidden = true
 				addBook?.removeEventListener('click', () => {
-					window.location.href = '/add';
+					window.location.href = '/add.html';
 				});
 
 				// addBook.disabled = true
@@ -74,7 +74,7 @@ import PocketBase from 'pocketbase';
 			if (signup) {
 				signup.hidden = false
 				signup?.addEventListener('click', () => {
-					window.location.href = '/sign-up'
+					window.location.href = '/sign-up.html'
 				});
 			}
 		}

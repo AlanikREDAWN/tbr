@@ -35,7 +35,7 @@ import "../styles/global.css";
 
 	const back = document.getElementById("back");
 	back?.addEventListener('click', () => {
-		window.location.href = '/'
+		window.location.href = './index.html'
 	})
 
 
@@ -74,7 +74,7 @@ import "../styles/global.css";
                         
                         return `
 						    <li class="p-2.5">
-                                <a href="/book?title=${title}&author=${author}" class="hover:underline">
+                                <a href="/book.html?title=${title}&author=${author}" class="hover:underline">
 							        <strong>${book.title}</strong> by ${book.author_name?.[0] ?? "Unknown Author"}
                                 </a>
 						    </li>
