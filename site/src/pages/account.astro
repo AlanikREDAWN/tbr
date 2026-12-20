@@ -1,0 +1,41 @@
+---
+import "../styles/global.css";
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>TBR</title>
+	</head>
+	<body class="p-5">
+         <button id="back" type="button" class="bg-blue-200 cursor-pointer py-5 px-10 rounded-2xl">Back</button>
+		<h1 class="text-center p-10 text-3xl font-bold">Account Settings</h1>
+
+        <div class="fixed bottom-5 bg-white w-screen text-center">
+            <button id="logout" type="button" class="bg-red-200 cursor-pointer py-5 px-10 rounded-2xl">Logout</button>
+        </div>
+        
+	
+	</body>
+</html>
+
+<script>
+    import PocketBase from 'pocketbase';
+
+    const pb = new PocketBase('https://pocketbase.lilia.rocks');
+
+    const back = document.getElementById("back");
+	back?.addEventListener('click', () => {
+		window.location.href = './index.html'
+	})
+
+    const logout = document.getElementById("logout");
+	logout?.addEventListener('click', () => {
+        pb.authStore.clear();
+		window.location.href = './index.html'
+	})
+</script>
