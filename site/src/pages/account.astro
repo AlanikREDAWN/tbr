@@ -15,8 +15,10 @@ import "../styles/global.css";
          <button id="back" type="button" class="bg-blue-200 cursor-pointer py-5 px-10 rounded-2xl">Back</button>
 		<h1 class="text-center p-10 text-3xl font-bold">Account Settings</h1>
 
-        <div class="fixed bottom-5 bg-white w-screen text-center">
-            <button id="logout" type="button" class="bg-red-200 cursor-pointer py-5 px-10 rounded-2xl">Logout</button>
+        <div class="flex justify-center bg-white text-center flex-col">
+            <button id="logout" type="button" class="bg-orange-200 cursor-pointer py-5 px-10 m-5 rounded-2xl">Logout</button>
+            <button id="delete" type="button" class="bg-red-200 cursor-pointer py-5 px-10 m-5 rounded-2xl">Delete Account</button>
+            
         </div>
         
 	
@@ -37,5 +39,20 @@ import "../styles/global.css";
 	logout?.addEventListener('click', () => {
         pb.authStore.clear();
 		window.location.href = './index.html'
+	})
+
+    const del = document.getElementById("delete");
+	del?.addEventListener('click', async () => {
+        try {
+            if (pb.authStore.record){
+                await pb.collection('users').delete(pb.authStore.record.id);
+                pb.authStore.clear();
+                window.location.href = './index.html'
+            }
+            
+        } catch (err: any) {
+            alert('deletion failed: ' + err.message);
+        }
+        
 	})
 </script>

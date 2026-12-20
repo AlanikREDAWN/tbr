@@ -24,7 +24,7 @@ import "../styles/global.css";
             <input type="password" id="password" placeholder="pass of the word" minlength="8" required/>
 
             <div id="buttons" class="fixed bottom-0 bg-white w-screen text-center p-10">
-                <button id="sign-up" type="button" class="bg-green-200 cursor-pointer py-5 px-10 rounded-2xl">Sign Up</button>
+                <button id="sign-up" type="button" class="bg-green-200 cursor-pointer py-5 px-10 rounded-2xl">Sign Up / Login</button>
                 <!-- <button id="login" type="button" class="bg-blue-200 cursor-pointer py-5 px-10 rounded-2xl">Login</button> -->
             </div>
         </div>
@@ -32,7 +32,7 @@ import "../styles/global.css";
 </html>
 
 <script>
-import PocketBase from 'pocketbase';
+    import PocketBase from 'pocketbase';
 
     const pb = new PocketBase('https://pocketbase.lilia.rocks');
 
@@ -64,9 +64,11 @@ import PocketBase from 'pocketbase';
                 email,
                 password,
             )  
+            
             if (buttons) {
                 buttons.hidden = true
             }
+            window.location.href = './index.html'
             // do more things
         } catch (err: any) {
             if (pb.authStore.isValid) {
@@ -82,9 +84,15 @@ import PocketBase from 'pocketbase';
                 try {
                     const record = await pb.collection('users').create(body);
                     await pb.collection('users').requestVerification(email);
+                    const authData = await pb.collection('users').authWithPassword(
+                        email,
+                        password,
+                    )  
                     if (buttons) {
                         buttons.hidden = true
                     }
+                    window.location.href = './index.html'
+                    
                 } catch (err: any) {
                     alert('signup failed: ' + err.message);
                 }
