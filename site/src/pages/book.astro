@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import work from '../assets/work.gif';
 ---
 
 <html lang="en">
@@ -12,10 +13,14 @@ import "../styles/global.css";
 		<title>TBR</title>
 	</head>
 	<body class="p-5">
-		<h1 id="book-title" class="text-center p-15 text-4xl font-bold">Loading...</h1>
+
+
+        <img class="flex justify-center align-middle pt-50" src={work.src} alt="animated cat"/>
+
+		<!-- <h1 id="book-title" class="text-center p-15 text-4xl font-bold">Loading...</h1>
         <h1 id="book-author" class="text-center p-15 text-4xl font-bold"></h1>
         <h1 id="cover_i" class="text-center p-15 text-4xl font-bold"></h1>
-        <img id="cover"/>
+        <img id="cover"/> -->
         <!-- <p id="info"></p> -->
 	</body>
 </html>
@@ -31,15 +36,15 @@ import "../styles/global.css";
     const author = params.get("author") ?? "Unknown Author";
     const cover_i = params.get("cover_i") ?? "Unknown Cover ID";
 
-    const h1title = document.getElementById("book-title");
-    const h1author = document.getElementById("book-author");
-    const h1cover_i = document.getElementById("cover_i")
-    const coverimg = document.getElementById("cover") as HTMLImageElement;
+    // const h1title = document.getElementById("book-title");
+    // const h1author = document.getElementById("book-author");
+    // const h1cover_i = document.getElementById("cover_i")
+    // const coverimg = document.getElementById("cover") as HTMLImageElement;
 
-    if (h1title) h1title.textContent = title;
-    if (h1author) h1author.textContent = `By ${author}`
-    if (h1cover_i) h1cover_i.textContent = cover_i;
-    if (coverimg) coverimg.src = `https://covers.openlibrary.org/b/olid/${cover_i}-M.jpg`;
+    // if (h1title) h1title.textContent = title;
+    // if (h1author) h1author.textContent = `By ${author}`
+    // if (h1cover_i) h1cover_i.textContent = cover_i;
+    // if (coverimg) coverimg.src = `https://covers.openlibrary.org/b/olid/${cover_i}-M.jpg`;
 
 
     const response = await fetch(`https://covers.openlibrary.org/b/olid/${cover_i}-M.jpg`)
@@ -48,7 +53,7 @@ import "../styles/global.css";
     }
     const blob = await response.blob();
 
-    const coverFile = new File([blob], `${h1cover_i}-cover.jpg`, {type: blob.type });
+    const coverFile = new File([blob], `${cover_i}-cover.jpg`, {type: blob.type });
 
     try {
         if (pb.authStore.record) {
