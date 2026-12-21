@@ -32,6 +32,8 @@ import "../styles/global.css";
 </html>
 
 <script>
+import { encode } from "astro:schema";
+
 
 	const back = document.getElementById("back");
 	back?.addEventListener('click', () => {
@@ -68,13 +70,14 @@ import "../styles/global.css";
 
 			if (resultDiv) {
 				const listItems = result.docs
-					.map((book: { title: string; author_name?: string[] }) => {
+					.map((book: { title: string; author_name?: string[]; cover_edition_key: string; }) => {
                         const title = encodeURIComponent(book.title);
                         const author = encodeURIComponent(book.author_name?.[0] ?? "Unknown Author");
+						const cover_edition_key = encodeURIComponent(book.cover_edition_key);
                         
                         return `
 						    <li class="p-2.5">
-                                <a href="/book.html?title=${title}&author=${author}" class="hover:underline">
+                                <a href="/book.html?title=${title}&author=${author}&cover_i=${cover_edition_key}" class="hover:underline">
 							        <strong>${book.title}</strong> by ${book.author_name?.[0] ?? "Unknown Author"}
                                 </a>
 						    </li>
