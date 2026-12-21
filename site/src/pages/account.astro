@@ -52,9 +52,9 @@ import PocketBase from 'pocketbase';
                     fields: 'email',
                 });
 
-                const books = await pb.collection('Books').getFullList({
-                    sort: '@random',
-                });
+                // const books = await pb.collection('Books').getFullList({
+                //     sort: '@random',
+                // });
                 // console.log(books)
 
                 const booksToDelete = await pb.collection('Books').getFullList({

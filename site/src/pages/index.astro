@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import work from '../assets/work.gif';
 ---
 
 <html lang="en">
@@ -13,7 +14,10 @@ import "../styles/global.css";
 	</head>
 	<body class="p-5">
 		<button id="account" type="button" class="bg-red-200 cursor-pointer p-5 rounded-2xl float-right">Account</button>
+	
 		<h1 class="text-center p-20 text-4xl font-bold">TBR</h1>
+
+		<div id="books" class="grid grid-cols-3 gap-5 text-center h-125 overflow-y-auto"></div>
 
 		<div class="fixed bottom-5 bg-white w-screen text-center">
 			
@@ -21,32 +25,66 @@ import "../styles/global.css";
 			<!-- <button id="login" type="button" class="bg-blue-200 cursor-pointer py-5 px-10 rounded-2xl">Login</button> -->
 			<button id="add-book" type="button" class="bg-red-200 cursor-pointer py-10 px-15 rounded-2xl">Add Book</button>
 		</div>
+
+
 	
 	</body>
 </html>
 
 <script>
-	import { size } from 'astro:schema';
-import PocketBase from 'pocketbase';
+	import PocketBase, { type RecordModel } from 'pocketbase';
 	const pb = new PocketBase('https://pocketbase.lilia.rocks');
 
 	const addBook = document.getElementById('add-book');
 	const signup = document.getElementById("sign-up");
 	const account = document.getElementById("account");
+	const books = document.getElementById("books");
+	// var booksHidden
 	checkAuth();
 
-	// const addBook = document.getElementById('add-book');
-	// addBook?.addEventListener('click', () => {
-	// 	window.location.href = '/add';
-	// });
+	// if (booksHidden != true) {
 
 
 
+	// }
 
-	// const login = document.getElementById("login");
-	// login?.addEventListener('click', () => {
-	// 	window.location.href = '/login'
-	// })
+	async function generateBooks() {
+		try {
+			if (pb.authStore.record) {
+				interface BookRecord extends RecordModel {
+					relation: string;
+					title: string;
+					author: string;
+					cover: string;
+				}
+				
+				const booksToGenerate = await pb.collection('Books').getFullList<BookRecord>({
+					filter: `relation = "${pb.authStore.record.id}"`,
+				});
+
+				const bookButtons = booksToGenerate
+					.map((book) => {
+						// console.log(book)
+                        const url = pb.files.getURL(book, book.cover, {'thumb': '10x15'});
+
+                        return `
+								<button id="x" type="button" class="cursor-pointer rounded-2xl flex flex-col items-center justify-center">
+									<img class="w-25" src=${url}/>
+									<p>${book.title}</p>
+								</button>
+					    `;
+					})
+					.join("");
+
+				if (books) {
+					books.innerHTML = `${bookButtons}`;
+				}
+				
+			}
+		} catch (err: any) {
+
+		}
+	}
 
 	function checkAuth() {
 		if (pb.authStore.isValid) {
@@ -71,6 +109,11 @@ import PocketBase from 'pocketbase';
 					window.location.href = '/account.html';
 				});
 			}
+			if (books) {
+				books.hidden = false
+				generateBooks();
+				// booksHidden = false
+			}
 		} else {
 			if (addBook) {
 				addBook.hidden = true
@@ -92,6 +135,10 @@ import PocketBase from 'pocketbase';
 				account?.removeEventListener('click', () => {
 					window.location.href = '/account.html';
 				});
+			}
+			if (books) {
+				books.hidden = true
+				// booksHidden = true
 			}
 		}
 	}
