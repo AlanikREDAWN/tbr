@@ -26,7 +26,8 @@ import "../styles/global.css";
 </html>
 
 <script>
-    import PocketBase from 'pocketbase';
+    import { boolean } from 'astro:schema';
+import PocketBase from 'pocketbase';
 
     const pb = new PocketBase('https://pocketbase.lilia.rocks');
 
@@ -44,7 +45,27 @@ import "../styles/global.css";
     const del = document.getElementById("delete");
 	del?.addEventListener('click', async () => {
         try {
+
+
             if (pb.authStore.record){
+                const userRecord = await pb.collection('users').getOne(pb.authStore.record.id, {
+                    fields: 'email',
+                });
+
+                const books = await pb.collection('Books').getFullList({
+                    sort: '@random',
+                });
+                // console.log(books)
+
+                const booksToDelete = await pb.collection('Books').getFullList({
+                    filter: `relation = "${pb.authStore.record.id}"`,
+                });
+                // console.log(booksToDelete)
+
+                for (const book of booksToDelete) {
+                    await pb.collection('Books').delete(book.id)
+                }
+
                 await pb.collection('users').delete(pb.authStore.record.id);
                 pb.authStore.clear();
                 window.location.href = './index.html'
