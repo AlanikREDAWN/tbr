@@ -62,6 +62,7 @@ import work from '../assets/work.gif';
                 "title": title,
                 "author": author,
                 "cover": coverFile,
+                "status": "not-started"
             }
 
             const record = await pb.collection('Books').create(body);
