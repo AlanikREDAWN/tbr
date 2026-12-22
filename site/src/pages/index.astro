@@ -56,6 +56,7 @@ import work from '../assets/work.gif';
 					title: string;
 					author: string;
 					cover: string;
+					status: string;
 				}
 				
 				const booksToGenerate = await pb.collection('Books').getFullList<BookRecord>({
@@ -68,7 +69,7 @@ import work from '../assets/work.gif';
                         const url = pb.files.getURL(book, book.cover, {'thumb': '10x15'});
 								// <button type="button" class="cursor-pointer rounded-2xl flex flex-col items-center justify-center">
                         return `
-								<a href="/bookInfo.html?title=${book.title}&author=${book.author}&cover=${book.cover}&book=${book.id}" class="cursor-pointer rounded-2xl flex flex-col items-center justify-center">
+								<a href="/bookInfo.html?title=${book.title}&author=${book.author}&cover=${book.cover}&book=${book.id}&status=${book.status}" class="cursor-pointer rounded-2xl flex flex-col items-center justify-center">
 									<img class="w-25" src=${url}/>
 									<p>${book.title}</p>
 								</a>

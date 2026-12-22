@@ -1,6 +1,11 @@
 ---
 import "../styles/global.css";
-import work from '../assets/work.gif';
+
+const statuses = [
+    { value: "not-started", label: "Not Started"},
+    { value: "in-progress", label: "In Progress"},
+    { value: "finished", label: "Finished"},
+];
 ---
 
 <html lang="en">
@@ -16,17 +21,52 @@ import work from '../assets/work.gif';
 
 
 
-		<h1 id="book-title" class="text-center p-15 text-4xl font-bold">Loading...</h1>
-        <h1 id="book-author" class="text-center p-15 text-4xl font-bold"></h1>
-        <h1 id="cover_i" class="text-center p-15 text-4xl font-bold"></h1>
-        <img id="cover"/>
+		<h1 id="book-title" class="text-center pt-15 text-4xl font-bold">Loading...</h1>
+        <h1 id="book-author" class="text-center p-5 text-3xl font-semibold"></h1>
+        <div class="flex flex-col items-center justify-center">
+            <img id="cover"/>
+            <label for="book-status" class="text-center pt-10 pb-5 text-2xl">Book Status:</label>
+            <select name="book-status" id="book-status" class="text-center pb-10 text-xl">
+                {statuses.map((status) => (
+                    <option value={status.value}>{status.label}</option>
+                ))}
+            </select>
+
+            <script is:inline>
+                (function () {
+                    const params = new URLSearchParams(window.location.search);
+                    const status = params.get("status");
+                    const select = document.getElementById("book-status");
+
+                    if (status && select) {
+                        select.value = status;
+                    }
+
+                    select?.addEventListener("change", (e) => {
+                        const newStatus = e.target.value;
+                        window.dispatchEvent(
+                            new CustomEvent("bookStatusChanged", {
+                                detail: { status: newStatus },
+                            })
+                        );
+                    });
+                })();
+            </script>
+        </div>
+
+
+
+
+		<div class="fixed bottom-5 bg-white w-screen text-center">
+			<button id="delete-book" type="button" class="bg-red-200 cursor-pointer py-5 px-10 rounded-2xl">Delete Book</button>
+		</div>
+        
 
 	</body>
 </html>
 
 <script>
-    import { parse } from 'astro:schema';
-import PocketBase from 'pocketbase';
+    import PocketBase from 'pocketbase';
 
     const pb = new PocketBase('https://pocketbase.lilia.rocks');
 
@@ -36,27 +76,51 @@ import PocketBase from 'pocketbase';
     const author = params.get("author") ?? "Unknown Author";
     const cover = params.get("cover") ?? "Unknown Cover ID";
     const book_id = params.get("book") ?? "Unknown Book ID";
+    
 
-    const h1title = document.getElementById("book-title");
-    const h1author = document.getElementById("book-author");
-    const h1cover_i = document.getElementById("cover_i")
+    const titleElement = document.getElementById("book-title");
+    const authorElement = document.getElementById("book-author");
     const coverimg = document.getElementById("cover") as HTMLImageElement;
     const record = await pb.collection('books').getOne(book_id);
     const url = pb.files.getURL(record, cover, {'thumb': '100x250'});
-    if (h1title) h1title.textContent = title;
-    if (h1author) h1author.textContent = `By ${author}`;
-    // if (h1cover_i) h1cover_i.textContent = cover_i;
+    const deleteBookButton = document.getElementById("delete-book");
+
+    if (titleElement) titleElement.textContent = title;
+    if (authorElement) authorElement.textContent = `by ${author}`;
 
     if (coverimg) coverimg.src = url;
 
+    window.addEventListener("bookStatusChanged", (e) => {
+        const customEvent = e as CustomEvent<{ status: string }>;
+        const { status } = customEvent.detail;
 
-    // const response = await fetch(`https://covers.openlibrary.org/b/olid/${cover_i}-M.jpg`)
-    // if (!response.ok) {
-    //     throw new Error(`fetching failed ${response.statusText}`);
-    // }
-    // const blob = await response.blob();
+        updateBook(status);
+    })
 
-    // const coverFile = new File([blob], `${cover_i}-cover.jpg`, {type: blob.type });
+	deleteBookButton?.addEventListener('click', () => {
+		deleteBook();
+	});
+
+    async function deleteBook() {
+        try {
+            await pb.collection('Books').delete(book_id);
+            window.location.href = './index.html'
+        } catch (err: any) {
+
+        }
+    }
+
+    async function updateBook(status: String) {
+                
+        try {
+            const body = {
+                "status": status,
+            };
+            const record = await pb.collection('Books').update(book_id, body);
+        } catch (err: any) {
+
+        }
+    }
 
 
 </script>
