@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+@font-face {
+    font-family: "CuteFairy";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../assets/fonts/CuteFairy-yYq7q.ttf") format("ttf");
+}
+
+@theme {
+    --font-display: "CuteFairy", sans-serif;
+}

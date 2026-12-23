@@ -12,18 +12,24 @@ import work from '../assets/work.gif';
 		<meta name="generator" content={Astro.generator} />
 		<title>TBR</title>
 	</head>
-	<body class="p-5">
+	<body class="p-5 bg-[url('../assets/heart-clouds.jpeg')] bg-cover bg-center min-h-screen">
 		<button id="account" type="button" class="bg-red-200 cursor-pointer p-5 rounded-2xl float-right">Account</button>
 	
-		<h1 class="text-center p-20 text-4xl font-bold">TBR</h1>
+		<h1 class="text-center pt-20 pb-5 text-4xl font-bold">TBR</h1>
 
-		<div id="books" class="grid grid-cols-3 gap-5 text-center h-125 overflow-y-auto"></div>
+		<div class="flex justify-center">
+			<button id="not-started" type="button" class="bg-green-200 cursor-pointer p-2.5 mb-2.5 rounded-xl">Not Started</button>
+			<button id="in-progress" type="button" class="bg-gray-200 cursor-pointer p-2.5 mb-2.5 rounded-xl">In-Progress</button>
+			<button id="finished" type="button" class="bg-gray-200 cursor-pointer p-2.5 mb-2.5 rounded-xl">Finished</button>
+		</div>
 
-		<div class="fixed bottom-5 bg-white w-screen text-center">
+		<div id="books" class="grid grid-cols-3 gap-5 text-center h-125 overflow-y-auto rounded-xl border border-white/20 bg-white/10 p-2.5 backdrop-blur-md font-display"></div>
+
+		<div class="fixed bottom-5  w-screen text-center ">
 			
-			<button id="sign-up" type="button" class="bg-green-200 cursor-pointer py-5 px-10 rounded-2xl">Sign Up / Login</button>
+			<button id="sign-up" type="button" class="cursor-pointer py-5 px-10 rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md">Sign Up / Login</button>
 			<!-- <button id="login" type="button" class="bg-blue-200 cursor-pointer py-5 px-10 rounded-2xl">Login</button> -->
-			<button id="add-book" type="button" class="bg-red-200 cursor-pointer py-10 px-15 rounded-2xl">Add Book</button>
+			<button id="add-book" type="button" class="cursor-pointer py-10 px-15 rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md">Add Book</button>
 		</div>
 
 
@@ -32,25 +38,28 @@ import work from '../assets/work.gif';
 </html>
 
 <script>
-	import PocketBase, { type RecordModel } from 'pocketbase';
+	import { notFound } from 'astro:i18n';
+import { e164 } from 'astro:schema';
+import PocketBase, { type RecordModel } from 'pocketbase';
 	const pb = new PocketBase('https://pocketbase.lilia.rocks');
 
 	const addBook = document.getElementById('add-book');
 	const signup = document.getElementById("sign-up");
 	const account = document.getElementById("account");
 	const books = document.getElementById("books");
-	// var booksHidden
+	const notStartedButton = document.getElementById("not-started");
+	const inProgressButton = document.getElementById("in-progress");
+	const finishedButton = document.getElementById("finished");
+	var filterStatus = "not-started"
+
+
 	checkAuth();
-
-	// if (booksHidden != true) {
-
-
-
-	// }
 
 	async function generateBooks() {
 		try {
 			if (pb.authStore.record) {
+
+				
 				interface BookRecord extends RecordModel {
 					relation: string;
 					title: string;
@@ -60,7 +69,7 @@ import work from '../assets/work.gif';
 				}
 				
 				const booksToGenerate = await pb.collection('Books').getFullList<BookRecord>({
-					filter: `relation = "${pb.authStore.record.id}"`,
+					filter: `relation = "${pb.authStore.record.id}" && status = "${filterStatus}"`,
 				});
 
 				const bookButtons = booksToGenerate
@@ -78,6 +87,7 @@ import work from '../assets/work.gif';
 					.join("");
 
 				if (books) {
+					books.innerHTML = "";
 					books.innerHTML = `${bookButtons}`;
 				}
 				
@@ -115,6 +125,57 @@ import work from '../assets/work.gif';
 				generateBooks();
 				// booksHidden = false
 			}
+			if (notStartedButton) {
+				notStartedButton.hidden = false
+
+				notStartedButton?.addEventListener('click', () => {
+					filterStatus = "not-started"
+					notStartedButton.classList.remove("bg-gray-200")
+					notStartedButton.classList.add("bg-green-200")
+
+					inProgressButton?.classList.remove("bg-green-200")
+					inProgressButton?.classList.add("bg-gray-200")
+
+					finishedButton?.classList.remove("bg-green-200")
+					finishedButton?.classList.add("bg-gray-200")
+
+					generateBooks();
+				});
+			}
+			if (inProgressButton) {
+				inProgressButton.hidden = false
+
+				inProgressButton?.addEventListener('click', () => {
+					filterStatus = "in-progress"
+					inProgressButton.classList.remove("bg-gray-200")
+					inProgressButton.classList.add("bg-green-200")
+
+					notStartedButton?.classList.remove("bg-green-200")
+					notStartedButton?.classList.add("bg-gray-200")
+
+					finishedButton?.classList.remove("bg-green-200")
+					finishedButton?.classList.add("bg-gray-200")
+
+					generateBooks();
+				});
+			}
+			if (finishedButton) {
+				finishedButton.hidden = false
+
+				finishedButton?.addEventListener('click', () => {
+					filterStatus = "finished"
+					finishedButton.classList.remove("bg-gray-200")
+					finishedButton.classList.add("bg-green-200")
+
+					notStartedButton?.classList.remove("bg-green-200")
+					notStartedButton?.classList.add("bg-gray-200")
+
+					inProgressButton?.classList.remove("bg-green-200")
+					inProgressButton?.classList.add("bg-gray-200")
+
+					generateBooks();
+				});
+			}
 		} else {
 			if (addBook) {
 				addBook.hidden = true
@@ -139,7 +200,30 @@ import work from '../assets/work.gif';
 			}
 			if (books) {
 				books.hidden = true
+				books.innerHTML = ""
 				// booksHidden = true
+			}
+
+			if (notStartedButton) {
+				notStartedButton.hidden = true
+
+				notStartedButton?.removeEventListener('click', () => {
+	
+				});
+			}
+			if (inProgressButton) {
+				inProgressButton.hidden = true
+
+				inProgressButton?.removeEventListener('click', () => {
+
+				});
+			}
+			if (finishedButton) {
+				finishedButton.hidden = true
+
+				finishedButton?.removeEventListener('click', () => {
+	
+				});
 			}
 		}
 	}
