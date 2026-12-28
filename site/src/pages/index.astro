@@ -1,6 +1,8 @@
 ---
 import "../styles/global.css";
 import work from '../assets/work.gif';
+import { Icon } from "astro-icon/components";
+import Nav from "../components/nav.astro";
 ---
 
 <html lang="en">
@@ -13,9 +15,11 @@ import work from '../assets/work.gif';
 		<title>TBR</title>
 	</head>
 	<body class="p-5 bg-[url('../assets/heart-clouds.jpeg')] bg-cover bg-center min-h-screen">
-		<button id="account" type="button" class="bg-red-200 cursor-pointer p-5 rounded-2xl float-right">Account</button>
+		<button id="account" type="button" class="cursor-pointer py-5 px-6 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-white text-shadow-lg/40 shadow-md/30 text-2xl">
+			<Icon name="basil:user-solid" size=32></Icon>
+		</button>
 	
-		<h1 class="text-center pt-20 pb-5.5 text-5xl font-cute text-white text-shadow-lg/30">TBR Tracker</h1>
+		<h1 class="text-center pt-5 pb-5 text-5xl font-cute text-white text-shadow-lg/30">TBR Tracker</h1>
 
 		<div class="flex justify-center">
 			<button id="not-started" type="button" class="bg-green-200 cursor-pointer p-2.5 mb-2.5 rounded-xl">Not Started</button>
@@ -25,11 +29,7 @@ import work from '../assets/work.gif';
 
 		<div id="books" class="grid grid-cols-3 gap-5 text-center h-125 overflow-y-auto rounded-xl border border-white/20 bg-white/10 p-2.5 backdrop-blur-md font-fluffy text-white text-shadow-lg/50 text-xl"></div>
 
-
-		
-		<div class="fixed bottom-5  w-screen text-center ">
-			<button id="add-book" type="button" class="cursor-pointer py-10 px-15 rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-white text-shadow-lg/40">Add Book</button>
-		</div>
+		<Nav id="nav"></Nav>
 
 		<div class="text-center flex justify-center items-center pt-50">
 			<button id="sign-up" type="button" class="cursor-pointer py-10 px-15 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-white text-shadow-lg/40 shadow-md/30 text-3xl">Sign Up / Login</button>
@@ -41,12 +41,10 @@ import work from '../assets/work.gif';
 </html>
 
 <script>
-	import { notFound } from 'astro:i18n';
-import { e164 } from 'astro:schema';
 import PocketBase, { type RecordModel } from 'pocketbase';
 	const pb = new PocketBase('https://pocketbase.lilia.rocks');
 
-	const addBook = document.getElementById('add-book');
+	const nav = document.getElementById('nav');
 	const signup = document.getElementById("sign-up");
 	const account = document.getElementById("account");
 	const books = document.getElementById("books");
@@ -102,12 +100,12 @@ import PocketBase, { type RecordModel } from 'pocketbase';
 
 	function checkAuth() {
 		if (pb.authStore.isValid) {
-			if (addBook) {
-				addBook.hidden = false
+			if (nav) {
+				nav.hidden = false
 
-				addBook?.addEventListener('click', () => {
-					window.location.href = '/add.html';
-				});
+				// nav?.addEventListener('click', () => {
+				// 	window.location.href = '/add.html';
+				// });
 				// addBook.disabled = false
 			}
 			if (signup) {
@@ -180,11 +178,11 @@ import PocketBase, { type RecordModel } from 'pocketbase';
 				});
 			}
 		} else {
-			if (addBook) {
-				addBook.hidden = true
-				addBook?.removeEventListener('click', () => {
-					window.location.href = '/add.html';
-				});
+			if (nav) {
+				nav.hidden = true
+				// nav?.removeEventListener('click', () => {
+				// 	window.location.href = '/add.html';
+				// });
 
 				// addBook.disabled = true
 			}

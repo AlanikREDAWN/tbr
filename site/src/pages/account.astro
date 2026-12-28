@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Back from "../components/back.astro";
 ---
 
 <html lang="en">
@@ -11,13 +12,13 @@ import "../styles/global.css";
 		<meta name="generator" content={Astro.generator} />
 		<title>TBR</title>
 	</head>
-	<body class="p-5">
-         <button id="back" type="button" class="bg-blue-200 cursor-pointer py-5 px-10 rounded-2xl">Back</button>
-		<h1 class="text-center p-10 text-3xl font-bold">Account Settings</h1>
+	<body class="p-5 bg-[url('../assets/heart-clouds.jpeg')] bg-cover bg-center min-h-screen">
+        <Back></Back>
+		<h1 class="text-center pt-5 pb-10 text-5xl font-cute text-white text-shadow-lg/30">Account Settings</h1>
 
-        <div class="flex justify-center bg-white text-center flex-col">
-            <button id="logout" type="button" class="bg-orange-200 cursor-pointer py-5 px-10 m-5 rounded-2xl">Logout</button>
-            <button id="delete" type="button" class="bg-red-200 cursor-pointer py-5 px-10 m-5 rounded-2xl">Delete Account</button>
+        <div class="flex justify-center text-center flex-col">
+            <button id="logout" type="button" class="cursor-pointer py-5 px-10 m-2.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-white text-shadow-lg/40 shadow-md/30 text-3xl">Logout</button>
+            <button id="delete" type="button" class="cursor-pointer py-5 px-10 m-2.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-white text-shadow-lg/40 shadow-md/30 text-3xl">Delete Account</button>
             
         </div>
         

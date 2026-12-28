@@ -14,6 +14,7 @@ export default defineConfig({
   integrations: [icon({
     include: {
       'akar-icons': ["*"],
+      'basil': ["*"],
     }
   })],
 });
