@@ -15,6 +15,7 @@
   "dependencies": {
     "@capacitor/core": "^9.2.0",
     "@capacitor/ios": "^9.2.0",
+    "@iconify-json/akar-icons": "^1.2.7",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.1",
     "cf": "^1.1.0",
@@ -22,6 +23,7 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@capacitor/cli": "^9.2.0"
+    "@capacitor/cli": "^9.2.0",
+    "astro-icon": "^1.2.0"
   }
 }
