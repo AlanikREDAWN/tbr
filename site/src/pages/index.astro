@@ -15,7 +15,7 @@ import work from '../assets/work.gif';
 	<body class="p-5 bg-[url('../assets/heart-clouds.jpeg')] bg-cover bg-center min-h-screen">
 		<button id="account" type="button" class="bg-red-200 cursor-pointer p-5 rounded-2xl float-right">Account</button>
 	
-		<h1 class="text-center pt-20 pb-5 text-4xl font-bold">TBR</h1>
+		<h1 class="text-center pt-20 pb-5.5 text-5xl font-cute text-white text-shadow-lg/30">TBR Tracker</h1>
 
 		<div class="flex justify-center">
 			<button id="not-started" type="button" class="bg-green-200 cursor-pointer p-2.5 mb-2.5 rounded-xl">Not Started</button>
@@ -23,13 +23,13 @@ import work from '../assets/work.gif';
 			<button id="finished" type="button" class="bg-gray-200 cursor-pointer p-2.5 mb-2.5 rounded-xl">Finished</button>
 		</div>
 
-		<div id="books" class="grid grid-cols-3 gap-5 text-center h-125 overflow-y-auto rounded-xl border border-white/20 bg-white/10 p-2.5 backdrop-blur-md font-display"></div>
+		<div id="books" class="grid grid-cols-3 gap-5 text-center h-125 overflow-y-auto rounded-xl border border-white/20 bg-white/10 p-2.5 backdrop-blur-md font-fluffy text-white text-shadow-lg/50 text-xl"></div>
 
 		<div class="fixed bottom-5  w-screen text-center ">
 			
-			<button id="sign-up" type="button" class="cursor-pointer py-5 px-10 rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md">Sign Up / Login</button>
+			<button id="sign-up" type="button" class="cursor-pointer py-5 px-10 rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-white text-shadow-lg/40">Sign Up / Login</button>
 			<!-- <button id="login" type="button" class="bg-blue-200 cursor-pointer py-5 px-10 rounded-2xl">Login</button> -->
-			<button id="add-book" type="button" class="cursor-pointer py-10 px-15 rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md">Add Book</button>
+			<button id="add-book" type="button" class="cursor-pointer py-10 px-15 rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-white text-shadow-lg/40">Add Book</button>
 		</div>
 
 
@@ -79,7 +79,7 @@ import PocketBase, { type RecordModel } from 'pocketbase';
 								// <button type="button" class="cursor-pointer rounded-2xl flex flex-col items-center justify-center">
                         return `
 								<a href="/bookInfo.html?title=${book.title}&author=${book.author}&cover=${book.cover}&book=${book.id}&status=${book.status}" class="cursor-pointer rounded-2xl flex flex-col items-center justify-center">
-									<img class="w-25" src=${url}/>
+									<img class="w-25 rounded-md" src=${url}/>
 									<p>${book.title}</p>
 								</a>
 					    `;

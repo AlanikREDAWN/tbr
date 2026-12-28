@@ -5,9 +5,18 @@
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url("../assets/fonts/CuteFairy-yYq7q.ttf") format("ttf");
+    src: url("../assets/fonts/CuteFairy-yYq7q.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "FluffyNotes";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../assets/fonts/FluffyNotesPersonalUse-BLAYx.ttf") format("truetype");
 }
 
 @theme {
-    --font-display: "CuteFairy", sans-serif;
+    --font-cute: "CuteFairy", sans-serif;
+    --font-fluffy: "FluffyNotes", sans-serif;
 }
