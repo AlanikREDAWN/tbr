@@ -22,9 +22,10 @@ import Nav from "../components/nav.astro";
 		<h1 class="text-center pt-5 pb-5 text-5xl font-cute text-white text-shadow-lg/30">TBR Tracker</h1>
 
 		<div class="flex justify-center">
-			<button id="not-started" type="button" class="bg-green-200 cursor-pointer p-2.5 mb-2.5 rounded-xl">Not Started</button>
-			<button id="in-progress" type="button" class="bg-gray-200 cursor-pointer p-2.5 mb-2.5 rounded-xl">In-Progress</button>
-			<button id="finished" type="button" class="bg-gray-200 cursor-pointer p-2.5 mb-2.5 rounded-xl">Finished</button>
+			<button id="not-started" type="button" class="cursor-pointer p-2.5 m-1 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-shadow-lg/40 shadow-md/30 text-shadow-emerald-600 text-emerald-200 text-md">Not Started</button>
+			<button id="in-library" type="button" class="cursor-pointer p-2.5 m-1 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-shadow-lg/40 shadow-md/30 text-shadow-gray-600 text-gray-200 text-md">In Library</button>
+			<button id="in-progress" type="button" class="cursor-pointer p-2.5 m-1 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-shadow-lg/40 shadow-md/30 text-shadow-gray-600 text-gray-200 text-md">In-Progress</button>
+			<button id="finished" type="button" class="cursor-pointer p-2.5 m-1 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-shadow-lg/40 shadow-md/30 text-shadow-gray-600 text-gray-200 text-md">Finished</button>
 		</div>
 
 		<div id="books" class="grid grid-cols-3 gap-5 text-center h-125 overflow-y-auto rounded-xl border border-white/20 bg-white/10 p-2.5 backdrop-blur-md font-fluffy text-white text-shadow-lg/50 text-xl"></div>
@@ -50,6 +51,7 @@ import PocketBase, { type RecordModel } from 'pocketbase';
 	const account = document.getElementById("account");
 	const books = document.getElementById("books");
 	const notStartedButton = document.getElementById("not-started");
+	const inLibraryButton = document.getElementById("in-library");
 	const inProgressButton = document.getElementById("in-progress");
 	const finishedButton = document.getElementById("finished");
 	var filterStatus = "not-started"
@@ -80,7 +82,7 @@ import PocketBase, { type RecordModel } from 'pocketbase';
                         const url = pb.files.getURL(book, book.cover, {'thumb': '10x15'});
 								// <button type="button" class="cursor-pointer rounded-2xl flex flex-col items-center justify-center">
                         return `
-								<a href="/bookInfo.html?title=${book.title}&author=${book.author}&cover=${book.cover}&book=${book.id}&status=${book.status}" class="cursor-pointer rounded-2xl flex flex-col items-center justify-center">
+								<a href="/bookInfo.html?title=${book.title}&author=${book.author}&cover=${book.cover}&book=${book.id}&status=${book.status}" class="cursor-pointer rounded-2xl flex flex-col items-center justify-center ">
 									<img class="w-25 rounded-md" src=${url}/>
 									<p>${book.title}</p>
 								</a>
@@ -133,14 +135,53 @@ import PocketBase, { type RecordModel } from 'pocketbase';
 
 				notStartedButton?.addEventListener('click', () => {
 					filterStatus = "not-started"
-					notStartedButton.classList.remove("bg-gray-200")
-					notStartedButton.classList.add("bg-green-200")
+					notStartedButton.classList.remove("text-gray-200")
+					notStartedButton.classList.remove("text-shadow-gray-600")
+					notStartedButton.classList.add("text-emerald-200")
+					notStartedButton.classList.add("text-shadow-emerald-600")
 
-					inProgressButton?.classList.remove("bg-green-200")
-					inProgressButton?.classList.add("bg-gray-200")
+					inProgressButton?.classList.remove("text-emerald-200")
+					inProgressButton?.classList.remove("text-shadow-emerald-600")
+					inProgressButton?.classList.add("text-gray-200")
+					inProgressButton?.classList.add("text-shadow-gray-600")
 
-					finishedButton?.classList.remove("bg-green-200")
-					finishedButton?.classList.add("bg-gray-200")
+					finishedButton?.classList.remove("text-emerald-200")
+					finishedButton?.classList.remove("text-shadow-emerald-600")
+					finishedButton?.classList.add("text-gray-200")
+					finishedButton?.classList.add("text-shadow-gray-600")
+
+					inLibraryButton?.classList.remove("text-emerald-200")
+					inLibraryButton?.classList.remove("text-shadow-emerald-600")
+					inLibraryButton?.classList.add("text-gray-200")
+					inLibraryButton?.classList.add("text-shadow-gray-600")
+
+					generateBooks();
+				});
+			}
+			if (inLibraryButton) {
+				inLibraryButton.hidden = false
+
+				inLibraryButton?.addEventListener('click', () => {
+					filterStatus = "in-library"
+					inLibraryButton.classList.remove("text-gray-200")
+					inLibraryButton.classList.remove("text-shadow-gray-600")
+					inLibraryButton.classList.add("text-emerald-200")
+					inLibraryButton.classList.add("text-shadow-emerald-600")
+
+					inProgressButton?.classList.remove("text-emerald-200")
+					inProgressButton?.classList.remove("text-shadow-emerald-600")
+					inProgressButton?.classList.add("text-gray-200")
+					inProgressButton?.classList.add("text-shadow-gray-600")
+
+					finishedButton?.classList.remove("text-emerald-200")
+					finishedButton?.classList.remove("text-shadow-emerald-600")
+					finishedButton?.classList.add("text-gray-200")
+					finishedButton?.classList.add("text-shadow-gray-600")
+
+					notStartedButton?.classList.remove("text-emerald-200")
+					notStartedButton?.classList.remove("text-shadow-emerald-600")
+					notStartedButton?.classList.add("text-gray-200")
+					notStartedButton?.classList.add("text-shadow-gray-600")
 
 					generateBooks();
 				});
@@ -150,14 +191,25 @@ import PocketBase, { type RecordModel } from 'pocketbase';
 
 				inProgressButton?.addEventListener('click', () => {
 					filterStatus = "in-progress"
-					inProgressButton.classList.remove("bg-gray-200")
-					inProgressButton.classList.add("bg-green-200")
+					inProgressButton.classList.remove("text-gray-200")
+					inProgressButton.classList.remove("text-shadow-gray-600")
+					inProgressButton.classList.add("text-emerald-200")
+					inProgressButton.classList.add("text-shadow-emerald-600")
 
-					notStartedButton?.classList.remove("bg-green-200")
-					notStartedButton?.classList.add("bg-gray-200")
+					notStartedButton?.classList.remove("text-emerald-200")
+					notStartedButton?.classList.remove("text-shadow-emerald-600")
+					notStartedButton?.classList.add("text-gray-200")
+					notStartedButton?.classList.add("text-shadow-gray-600")
 
-					finishedButton?.classList.remove("bg-green-200")
-					finishedButton?.classList.add("bg-gray-200")
+					finishedButton?.classList.remove("text-emerald-200")
+					finishedButton?.classList.remove("text-shadow-emerald-600")
+					finishedButton?.classList.add("text-gray-200")
+					finishedButton?.classList.add("text-shadow-gray-600")
+
+					inLibraryButton?.classList.remove("text-emerald-200")
+					inLibraryButton?.classList.remove("text-shadow-emerald-600")
+					inLibraryButton?.classList.add("text-gray-200")
+					inLibraryButton?.classList.add("text-shadow-gray-600")
 
 					generateBooks();
 				});
@@ -167,14 +219,20 @@ import PocketBase, { type RecordModel } from 'pocketbase';
 
 				finishedButton?.addEventListener('click', () => {
 					filterStatus = "finished"
-					finishedButton.classList.remove("bg-gray-200")
-					finishedButton.classList.add("bg-green-200")
+					finishedButton.classList.remove("text-gray-200")
+					finishedButton.classList.remove("text-shadow-gray-600")
+					finishedButton.classList.add("text-emerald-200")
+					finishedButton.classList.add("text-shadow-emerald-600")
 
-					notStartedButton?.classList.remove("bg-green-200")
-					notStartedButton?.classList.add("bg-gray-200")
+					notStartedButton?.classList.remove("text-emerald-200")
+					notStartedButton?.classList.remove("text-shadow-emerald-600")
+					notStartedButton?.classList.add("text-gray-200")
+					notStartedButton?.classList.add("text-shadow-gray-600")
 
-					inProgressButton?.classList.remove("bg-green-200")
-					inProgressButton?.classList.add("bg-gray-200")
+					inProgressButton?.classList.remove("text-emerald-200")
+					inProgressButton?.classList.remove("text-shadow-emerald-600")
+					inProgressButton?.classList.add("text-gray-200")
+					inProgressButton?.classList.add("text-shadow-gray-600")
 
 					generateBooks();
 				});
@@ -213,6 +271,12 @@ import PocketBase, { type RecordModel } from 'pocketbase';
 				notStartedButton.hidden = true
 
 				notStartedButton?.removeEventListener('click', () => {
+	
+				});
+			}
+			if (inLibraryButton) {
+				inLibraryButton.hidden = true
+				inLibraryButton?.removeEventListener('click', () => {
 	
 				});
 			}

@@ -1,8 +1,10 @@
 ---
 import "../styles/global.css";
+import Back from "../components/back.astro";
 
 const statuses = [
     { value: "not-started", label: "Not Started"},
+    { value: "in-library", label: "In Library"},
     { value: "in-progress", label: "In Progress"},
     { value: "finished", label: "Finished"},
 ];
@@ -17,16 +19,16 @@ const statuses = [
 		<meta name="generator" content={Astro.generator} />
 		<title>TBR</title>
 	</head>
-	<body class="p-5">
-        <button id="back" type="button" class="bg-blue-200 cursor-pointer py-5 px-10 rounded-2xl">Back</button>
+	<body class="p-5 bg-[url('../assets/heart-clouds.jpeg')] bg-cover bg-center min-h-screen">
+        <Back></Back>
 
 
-		<h1 id="book-title" class="text-center pt-15 text-4xl font-bold">Loading...</h1>
-        <h1 id="book-author" class="text-center p-5 text-3xl font-semibold"></h1>
+		<h1 id="book-title" class="text-center pt-5 pb-5 text-5xl font-cute text-white text-shadow-lg/30">Loading...</h1>
+        <h1 id="book-author" class="text-center pt-5 pb-5 text-3xl font-fluffy text-white text-shadow-lg/30"></h1>
         <div class="flex flex-col items-center justify-center">
             <img id="cover"/>
-            <label for="book-status" class="text-center pt-10 pb-5 text-2xl">Book Status:</label>
-            <select name="book-status" id="book-status" class="text-center pb-10 text-xl">
+            <label for="book-status" class="text-center pt-5 pb-5 text-3xl font-fluffy text-white text-shadow-lg/30">Book Status:</label>
+            <select name="book-status" id="book-status" class="text-center pt-5 pb-5 text-xl font-fluffy text-white text-shadow-lg/30 cursor-pointer">
                 {statuses.map((status) => (
                     <option value={status.value}>{status.label}</option>
                 ))}
@@ -57,8 +59,8 @@ const statuses = [
 
 
 
-		<div class="fixed bottom-5 bg-white w-screen text-center">
-			<button id="delete-book" type="button" class="bg-red-200 cursor-pointer py-5 px-10 rounded-2xl">Delete Book</button>
+		<div class="flex justify-center text-center pt-15">
+			<button id="delete-book" type="button" class="cursor-pointer py-5 px-10 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-white text-shadow-lg/40 shadow-md/30 text-3xl">Delete Book</button>
 		</div>
         
 

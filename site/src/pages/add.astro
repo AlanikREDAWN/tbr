@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Back from "../components/back.astro";
 ---
 
 <html lang="en">
@@ -11,19 +12,19 @@ import "../styles/global.css";
 		<meta name="generator" content={Astro.generator} />
 		<title>TBR</title>
 	</head>
-	<body class="p-5">
-        <button id="back" type="button" class="bg-blue-200 cursor-pointer py-5 px-10 rounded-2xl">Back</button>
-		<h1 class="text-center pt-5 pb-10 text-4xl font-bold">Add a Book</h1>
+	<body class="p-5 bg-[url('../assets/heart-clouds.jpeg')] bg-cover bg-center min-h-screen">
+        <Back></Back>
+		<h1 class="text-center pt-5 pb-5 text-5xl font-cute text-white text-shadow-lg/30">Add a Book</h1>
 
 		<form id="search">
-			<label>
+			<label class=" font-fluffy text-2xl text-white text-shadow-lg/40">
 				Search:
-				<input type="text" name="query" required/>
+				<input type="text" name="query" required class="py-2.5 px-5 my-2.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy shadow-md/30 text-2xl not-placeholder-shown:text-shadow-lg/40 not-placeholder-shown:text-white"/>
 			</label>
-			<button>Submit</button>
+			<button class="cursor-pointer py-2.5 px-5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-white text-shadow-lg/40 shadow-md/30 text-xl">Submit</button>
 		</form>
 
-		<p id="query"></p>
+		<p id="query" class="font-fluffy text-white text-shadow-lg/40 text-xl"></p>
 
 		<div id="resultDiv">
 
@@ -76,7 +77,7 @@ import { encode } from "astro:schema";
 						const cover_edition_key = encodeURIComponent(book.cover_edition_key);
                         
                         return `
-						    <li class="p-2.5">
+						    <li class="p-2.5 font-fluffy text-white text-shadow-lg/40 text-md">
                                 <a href="/book.html?title=${title}&author=${author}&cover_i=${cover_edition_key}" class="hover:underline">
 							        <strong>${book.title}</strong> by ${book.author_name?.[0] ?? "Unknown Author"}
                                 </a>

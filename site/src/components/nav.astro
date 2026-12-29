@@ -10,7 +10,29 @@ const { id = "nav" } = Astro.props;
 	<button id="addBook" type="button" class="cursor-pointer p-2.5 mx-1 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-white text-shadow-lg/40 shadow-md/30 text-3xl">
 		<Icon name="akar-icons:plus" size="42" ></Icon>
 	</button>
-	<button id="index" type="button" class="flex justify-center cursor-pointer p-2.5 mx-1 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-white text-shadow-lg/40 shadow-md/30 text-3xl">
+	<button id="random" type="button" class="flex justify-center cursor-pointer p-2.5 mx-1 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-white text-shadow-lg/40 shadow-md/30 text-3xl">
 		<Icon name="mingcute:random-fill" size="42" ></Icon>
 	</button>
 </div>
+
+<script>
+	const index = document.getElementById('index');
+	const addBook = document.getElementById('addBook');
+	const random = document.getElementById('random');
+
+	if (index) {
+		index?.addEventListener('click', () => {
+			window.location.href = '/index.html';
+		});
+	}
+	if (addBook) {
+		addBook?.addEventListener('click', () => {
+			window.location.href = '/add.html';
+		});
+	}
+	if (random) {
+		random?.addEventListener('click', () => {
+			window.location.href = '/random.html';
+		});
+	}
+</script>
