@@ -1,9 +1,16 @@
 ---
 import { Icon } from "astro-icon/components";
-const { text = "test" } = Astro.props;
+const { id = "nav" } = Astro.props;
 ---
 
-<p>{text}</p>
-<!-- <div class="fixed bottom-5  w-screen text-center ">
-	<button type="button" class="cursor-pointer py-10 px-15 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-white text-shadow-lg/40 shadow-md/30 text-3xl">Add Book</button>
-</div> -->
+<div id={id} class="grid grid-cols-[1fr_auto_1fr] items-center w-full text-center mt-2.5 p-2.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-white text-shadow-lg/40 shadow-md/30 text-3xl">
+	<button id="index" type="button" class="flex justify-center cursor-pointer p-2.5 mx-1 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-white text-shadow-lg/40 shadow-md/30 text-3xl">
+		<Icon name="akar-icons:book" size="42" ></Icon>
+	</button>
+	<button id="addBook" type="button" class="cursor-pointer p-2.5 mx-1 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-white text-shadow-lg/40 shadow-md/30 text-3xl">
+		<Icon name="akar-icons:plus" size="42" ></Icon>
+	</button>
+	<button id="index" type="button" class="flex justify-center cursor-pointer p-2.5 mx-1 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-white text-shadow-lg/40 shadow-md/30 text-3xl">
+		<Icon name="mingcute:random-fill" size="42" ></Icon>
+	</button>
+</div>

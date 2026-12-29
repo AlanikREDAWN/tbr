@@ -31,8 +31,8 @@ import Nav from "../components/nav.astro";
 
 		<Nav id="nav"></Nav>
 
-		<div class="text-center flex justify-center items-center pt-50">
-			<button id="sign-up" type="button" class="cursor-pointer py-10 px-15 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-white text-shadow-lg/40 shadow-md/30 text-3xl">Sign Up / Login</button>
+		<div id="sign-up" class="text-center flex justify-center items-center pt-50">
+			<button type="button" class="cursor-pointer py-10 px-15 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-white text-shadow-lg/40 shadow-md/30 text-3xl">Sign Up / Login</button>
 		</div>
 		
 
@@ -45,6 +45,7 @@ import PocketBase, { type RecordModel } from 'pocketbase';
 	const pb = new PocketBase('https://pocketbase.lilia.rocks');
 
 	const nav = document.getElementById('nav');
+	const addBook = document.getElementById('addBook') as HTMLInputElement;
 	const signup = document.getElementById("sign-up");
 	const account = document.getElementById("account");
 	const books = document.getElementById("books");
@@ -102,11 +103,12 @@ import PocketBase, { type RecordModel } from 'pocketbase';
 		if (pb.authStore.isValid) {
 			if (nav) {
 				nav.hidden = false
-
-				// nav?.addEventListener('click', () => {
-				// 	window.location.href = '/add.html';
-				// });
-				// addBook.disabled = false
+			}
+			if (addBook) {
+				addBook.disabled = false
+				addBook?.addEventListener('click', () => {
+					window.location.href = '/add.html';
+				});
 			}
 			if (signup) {
 				signup.hidden = true
@@ -180,12 +182,14 @@ import PocketBase, { type RecordModel } from 'pocketbase';
 		} else {
 			if (nav) {
 				nav.hidden = true
-				// nav?.removeEventListener('click', () => {
-				// 	window.location.href = '/add.html';
-				// });
-
-				// addBook.disabled = true
 			}
+			if (addBook) {
+				addBook.disabled = true
+				addBook?.removeEventListener('click', () => {
+					window.location.href = '/add.html';
+				});
+			}
+			
 			if (signup) {
 				signup.hidden = false
 				signup?.addEventListener('click', () => {
