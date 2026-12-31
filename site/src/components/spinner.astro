@@ -1,0 +1,119 @@
+---
+---
+
+<canvas class="cursor-pointer p-5 mx-1 rounded-full border border-white/20 bg-white/10 backdrop-blur-md font-fluffy text-white text-shadow-lg/40 shadow-md/30 text-3xl" id="canvas" width="300" height="300"></canvas>
+<p class="text-center pt-10 pb-5 text-5xl font-cute text-white text-shadow-lg/30" id="bookPicked">Spin to pick your next read!</p>
+
+<script>
+
+    import PocketBase, { type RecordModel } from 'pocketbase';
+	const pb = new PocketBase('https://pocketbase.lilia.rocks');
+    interface BookRecord extends RecordModel {
+        relation: string;
+        title: string;
+        author: string;
+        cover: string;
+        status: string;
+    }
+    let choices: BookRecord[] = []
+    if (pb.authStore.record) {
+
+        choices = await pb.collection('Books').getFullList<BookRecord>({
+                        filter: `relation = "${pb.authStore.record.id}" && status = "in-library"`,
+                    });
+    }
+
+    const bookPickedElement = document.getElementById("bookPicked")
+    const colors = ['Thistle', 'SteelBlue', 'RebeccaPurple', 'PaleVioletRed']
+    const canvas = document.getElementById("canvas") as HTMLCanvasElement
+    const angle = Math.PI * 2 / choices.length
+    const ctx = canvas.getContext("2d")!
+    let rotation = 0
+    let speed = 0
+
+    canvas.addEventListener("click", () => {
+        if (speed != 0 || choices.length === 0) return
+        speed = 0.3 + Math.random() * 0.2
+        requestAnimationFrame(frame)
+    })
+    
+    draw()
+
+    function getWinner() {
+        const fullTurn = Math.PI * 2
+        const leftover = rotation % fullTurn
+        const pointer = fullTurn - leftover
+        const index = Math.floor(pointer / angle)
+        return choices[index].title
+    }
+
+    function frame() {
+        rotation += speed
+        speed *= 0.98
+        draw()
+        if (speed < 0.005) {
+            speed = 0
+            if (bookPickedElement) {
+                bookPickedElement.textContent = getWinner()
+            }
+            
+            return
+        }
+        requestAnimationFrame(frame)
+    }
+    
+    function draw() {
+        if (choices.length === 0) {
+            ctx.beginPath()
+            ctx.moveTo(150, 150)
+            ctx.arc(150, 150, 150, 0, Math.PI * 2)
+            ctx.closePath()
+            ctx.fillStyle = 'gray'
+            ctx.fill()
+
+            ctx.save()
+            ctx.translate(150, 150)
+            ctx.fillStyle = 'white'
+            ctx.font = '18px Courier'
+            ctx.textAlign = "center"
+            ctx.textBaseline = "middle"
+            ctx.fillText("no books in library", 0, 0)
+            ctx.restore()
+        }
+        choices.forEach((choice, i) => {
+            const start = i * angle + rotation
+            const end = start + angle
+            ctx.beginPath()
+            ctx.moveTo(150, 150)
+            ctx.arc(150, 150, 150, start, end)
+            ctx.closePath()
+            ctx.fillStyle = colors[i % colors.length]
+            ctx.fill()
+
+            ctx.save()
+            ctx.translate(150, 150)
+            ctx.rotate(start + angle / 2)
+            ctx.fillStyle = 'white'
+            fitText(choice.title, 100)
+            ctx.textAlign = "center"
+            ctx.textBaseline = "middle"
+            const label = choice.title.length > 25 ? choice.title.slice(0, 25) + '...' : choice.title
+            ctx.fillText(label, 75, 0, 100)
+            ctx.restore()
+        })
+        ctx.fillStyle = 'black'
+        ctx.fillRect(270, 148, 30, 4)
+    }
+
+    function fitText(text: string, maxWidth: number) {
+        let size = 32
+        ctx.font = `${size}px Courier`
+        
+        while (ctx.measureText(text).width > maxWidth && size > 10) {
+            size--
+            ctx.font = `${size}px Courier`
+        }
+        
+    }
+
+</script>

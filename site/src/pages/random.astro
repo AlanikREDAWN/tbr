@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import work from '../assets/work.gif';
 import Nav from "../components/nav.astro";
+import Spinner from "../components/spinner.astro";
 ---
 
 <html lang="en">
@@ -15,7 +16,12 @@ import Nav from "../components/nav.astro";
 	</head>
 	<body class="p-5 bg-[url('../assets/heart-clouds.jpeg')] bg-cover bg-center min-h-screen">
 
-		<h1 class="text-center pt-5 pb-5 text-5xl font-cute text-white text-shadow-lg/30">Pick a Book</h1>
+		<h1 class="text-center pt-10 pb-5 text-5xl font-cute text-white text-shadow-lg/30">Pick a Book</h1>
+
+		<div class="flex justify-center text-center flex-col">
+			<Spinner></Spinner>
+		</div>
+		
 
 		<Nav></Nav>
         
